@@ -27,5 +27,12 @@ export DATABASE_URL="postgresql://user:password@localhost:5432/journal_lens"
 export ANTHROPIC_API_KEY="sk-ant-xxxxxxxxxxxxxxxxxxxxxxxx"
 export JWT_SECRET="replace-with-a-long-random-string"
 
+# --- Data pipeline (P1 CSV → Parquet) --------------------------------------
+# Raw OFM CSVs are source-of-truth and only ever read. Outputs are written to
+# separate dirs (never inside RAW_DATA_DIR). Defaults shown; override as needed.
+export RAW_DATA_DIR="./data"                      # holds the raw Vendor-Payments CSVs (read-only)
+export CLEAN_DATA_DIR="./data/clean"              # cleaned Parquet output
+export QUARANTINE_DATA_DIR="./data/quarantine"    # FY-mismatch rows (never dropped)
+
 # --- Optional: add project-specific vars below -----------------------------
 # export SOME_FEATURE_FLAG="false"
