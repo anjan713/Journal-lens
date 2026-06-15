@@ -1,0 +1,23 @@
+# ---------------------------------------------------------------------------
+# Local-only files — NOT pushed to GitHub.
+# These still reach Archon worktrees via .archon/config.yaml -> worktree.copyFiles,
+# so parallel agents keep their context without these files being committed.
+# ---------------------------------------------------------------------------
+CLAUDE.md
+.envrc
+.archon/
+/.claude/
+.mcp.json
+
+# ---------------------------------------------------------------------------
+# Standard ignores
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+AI_USAGE_LOG.mddata/
