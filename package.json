@@ -1,0 +1,48 @@
+{
+  "name": "journal-lens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Journal Lens — Priority 1 data foundation: clean Washington State OFM vendor-payment CSVs into queryable Parquet.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "load": "tsx src/handlers/loadCli.ts",
+    "validate": "npm run typecheck && npm run lint && npm run test"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "1.5.3-r.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^8.57.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "eslintConfig": {
+    "root": true,
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+      "ecmaVersion": 2022,
+      "sourceType": "module"
+    },
+    "plugins": ["@typescript-eslint"],
+    "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended"],
+    "env": {
+      "node": true,
+      "es2022": true
+    },
+    "ignorePatterns": ["node_modules/", "data/", "dist/"],
+    "rules": {
+      "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }]
+    }
+  }
+}
